@@ -1,0 +1,298 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>VecBandz Storefront</title>
+<meta name="description" content="Free tools, offline coding courses and AI planning apps from VecBandz. Pay what you want.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..800&family=IBM+Plex+Sans:wght@400;500;600&family=JetBrains+Mono:wght@400;600&display=swap">
+<style>
+/* Layout: a working catalog. Terminal-style index up top, then three shelves (tools, learn, AI planning) a filter bar can narrow. */
+:root{
+  --bg:#EDF0F5; --surface:#FFFFFF; --ink:#131A27; --muted:#566178; --line:#D3D9E4;
+  --accent:#2C47F5; --accent-ink:#FFFFFF; --accent-soft:#E3E8FF;
+  --tag:#FFB21F; --tag-ink:#2B1B00; --feature-link:#FFB21F;
+  --term-bg:#101624; --term-fg:#D6DEEE; --term-dim:#7F8BA3; --term-hi:#9DB0FF;
+  --f-display:"Archivo","Arial Narrow",system-ui,sans-serif;
+  --f-body:"IBM Plex Sans",system-ui,-apple-system,"Segoe UI",sans-serif;
+  --f-mono:"JetBrains Mono",ui-monospace,"SFMono-Regular",Consolas,monospace;
+  --r:10px;
+}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
+  --bg:#0C111B; --surface:#141B29; --ink:#E6EBF4; --muted:#98A3B9; --line:#253045;
+  --accent:#8193FF; --accent-ink:#0C111B; --accent-soft:#1C2545;
+  --tag:#FFB21F; --tag-ink:#2B1B00; --feature-link:#2C47F5;
+  --term-bg:#060A11; --term-fg:#D6DEEE; --term-dim:#6F7B93; --term-hi:#9DB0FF;
+  color-scheme:dark}}
+:root[data-theme="dark"]{
+  --bg:#0C111B; --surface:#141B29; --ink:#E6EBF4; --muted:#98A3B9; --line:#253045;
+  --accent:#8193FF; --accent-ink:#0C111B; --accent-soft:#1C2545;
+  --tag:#FFB21F; --tag-ink:#2B1B00; --feature-link:#2C47F5;
+  --term-bg:#060A11; --term-fg:#D6DEEE; --term-dim:#6F7B93; --term-hi:#9DB0FF;
+  color-scheme:dark}
+
+*{box-sizing:border-box}
+body{background:var(--bg);color:var(--ink);font:16px/1.55 var(--f-body);margin:0}
+a{color:inherit}
+.wrap{max-width:1120px;margin:0 auto;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+h1,h2,h3{font-family:var(--f-display);text-wrap:balance;margin:0}
+:focus-visible{outline:3px solid var(--accent);outline-offset:2px;border-radius:4px}
+
+/* header */
+.top{padding-block:20px;display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap}
+.brand{display:flex;align-items:center;gap:10px;text-decoration:none}
+.mono-mark{width:38px;height:38px;border-radius:9px;background:var(--ink);color:var(--bg);display:grid;place-items:center;font:800 15px/1 var(--f-display);font-stretch:125%;letter-spacing:-.02em}
+.brand b{font:800 20px/1 var(--f-display);font-stretch:118%;letter-spacing:-.01em}
+.top nav{display:flex;gap:4px;flex-wrap:wrap}
+.top nav a{text-decoration:none;font-weight:500;font-size:15px;padding:8px 12px;border-radius:8px;color:var(--muted)}
+.top nav a:hover{color:var(--ink);background:var(--surface)}
+
+/* hero */
+.hero{display:grid;grid-template-columns:1.1fr .9fr;gap:40px;align-items:center;padding-block:36px 56px}
+.eyebrow{font:600 12px/1 var(--f-mono);letter-spacing:.12em;text-transform:uppercase;color:var(--accent);margin:0 0 18px}
+.hero h1{font-size:clamp(40px,6.4vw,76px);line-height:.95;font-weight:800;font-stretch:112%;letter-spacing:-.03em}
+.hero h1 span{font-stretch:62%;font-weight:600;color:var(--muted);display:block;letter-spacing:-.01em}
+.lede{font-size:18px;color:var(--muted);max-width:52ch;margin:22px 0 28px}
+.cta-row{display:flex;gap:12px;flex-wrap:wrap}
+.btn{display:inline-flex;align-items:center;gap:8px;text-decoration:none;font-weight:600;font-size:15px;padding:12px 18px;border-radius:9px;border:1.5px solid var(--ink);transition:transform .15s}
+.btn:hover{transform:translateY(-1px)}
+.btn.primary{background:var(--accent);border-color:var(--accent);color:var(--accent-ink)}
+.term{background:var(--term-bg);color:var(--term-fg);border-radius:14px;padding:18px 20px 22px;font:14px/1.75 var(--f-mono);box-shadow:0 18px 40px -22px rgba(10,20,50,.55);min-width:0;overflow-x:auto}
+.term .bar{display:flex;gap:6px;margin-bottom:12px}
+.term .bar i{width:10px;height:10px;border-radius:50%;background:var(--term-dim);opacity:.5}
+.term .p{color:var(--term-hi)}
+.term .d{color:var(--term-dim)}
+.term a{display:grid;grid-template-columns:8ch 11ch 1fr;text-decoration:none;border-radius:6px;padding:0 6px;margin:0 -6px;white-space:nowrap}
+.term a:hover{background:rgba(157,176,255,.14)}
+.term .price{color:var(--tag)}
+.cursor{display:inline-block;width:.6em;height:1.05em;background:var(--term-fg);vertical-align:-3px;animation:blink 1.1s steps(1) infinite}
+@keyframes blink{50%{opacity:0}}
+@media (prefers-reduced-motion:reduce){.cursor{animation:none}.btn{transition:none}}
+
+/* filter bar */
+.filters{display:flex;gap:8px;flex-wrap:wrap;align-items:center;padding-block:14px;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.filters .lbl{font:600 12px/1 var(--f-mono);letter-spacing:.1em;text-transform:uppercase;color:var(--muted);margin-right:6px}
+.chip{font:500 14px/1 var(--f-body);padding:9px 14px;border-radius:999px;border:1.5px solid var(--line);background:var(--surface);color:var(--ink);cursor:pointer}
+.chip[aria-pressed="true"]{background:var(--ink);border-color:var(--ink);color:var(--bg)}
+.search{margin-left:auto;min-width:0;flex:0 1 240px}
+.search input{width:100%;font:15px var(--f-body);padding:9px 12px;border-radius:9px;border:1.5px solid var(--line);background:var(--surface);color:var(--ink)}
+
+/* shelves */
+.shelf{padding-block:52px 8px}
+.shelf-head{display:flex;justify-content:space-between;align-items:end;gap:16px;flex-wrap:wrap;margin-bottom:24px}
+.shelf-head h2{font-size:clamp(28px,3.6vw,40px);font-weight:800;font-stretch:108%;letter-spacing:-.02em}
+.shelf-head p{margin:6px 0 0;color:var(--muted);max-width:60ch}
+.count{font:600 13px/1 var(--f-mono);color:var(--muted)}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:16px}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:var(--r);padding:20px;display:flex;flex-direction:column;gap:12px;min-width:0}
+.card .ft{display:flex;justify-content:space-between;align-items:center}
+.ext{font:600 12px/1 var(--f-mono);padding:6px 8px;border-radius:6px;background:var(--accent-soft);color:var(--accent)}
+.price-pill{font:600 13px/1 var(--f-mono);padding:6px 9px;border-radius:6px;background:var(--tag);color:var(--tag-ink);font-variant-numeric:tabular-nums}
+.price-pill.free{background:transparent;color:var(--muted);border:1px solid var(--line)}
+.card h3{font-size:19px;font-weight:700;font-stretch:100%;line-height:1.2;letter-spacing:-.01em}
+.card p{margin:0;color:var(--muted);font-size:15px}
+.card .meta{font:13px/1.4 var(--f-mono);color:var(--muted);margin-top:auto}
+.card .go{font-weight:600;font-size:15px;color:var(--accent);text-decoration:none;display:inline-flex;gap:6px;align-items:center}
+.card .go:hover{text-decoration:underline}
+.card.feature{grid-column:1/-1;display:grid;grid-template-columns:1.2fr 1fr;gap:28px;align-items:center;background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.card.feature p,.card.feature .meta{color:color-mix(in srgb,var(--bg) 72%,var(--ink))}
+.card.feature h3{font-size:clamp(24px,3vw,32px);font-stretch:110%;font-weight:800}
+.card.feature .go{color:var(--feature-link)}
+.card.feature .ext{background:color-mix(in srgb,var(--bg) 14%,transparent);color:var(--bg)}
+.inc{list-style:none;margin:0;padding:0;display:grid;gap:10px}
+.inc li{display:grid;grid-template-columns:auto 1fr;gap:12px;align-items:baseline;padding:12px 14px;border-radius:8px;background:color-mix(in srgb,var(--bg) 10%,transparent);min-width:0}
+.inc b{font-family:var(--f-mono);font-size:13px;color:var(--feature-link)}
+
+/* unit track */
+.track{margin-top:16px;background:var(--surface);border:1px solid var(--line);border-radius:var(--r);padding:20px}
+.track-head{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;align-items:baseline;margin-bottom:14px}
+.track-head h3{font-size:18px;font-weight:700}
+.track-head a{font-size:14px;font-weight:600;color:var(--accent)}
+.units{display:grid;grid-template-columns:repeat(auto-fill,minmax(160px,1fr));gap:8px}
+.unit{display:flex;gap:10px;align-items:center;text-decoration:none;padding:10px 12px;border-radius:8px;border:1px solid var(--line);font-size:14px;min-width:0}
+.unit:hover{border-color:var(--accent)}
+.unit span{font:600 12px/1 var(--f-mono);color:var(--accent);font-variant-numeric:tabular-nums}
+
+/* consult band */
+.band{margin-block:64px 0;background:var(--accent);color:var(--accent-ink)}
+.band .wrap{padding-block:44px;display:flex;justify-content:space-between;align-items:center;gap:24px;flex-wrap:wrap}
+.band h2{font-size:clamp(24px,3vw,34px);font-weight:800;font-stretch:108%;max-width:24ch}
+.band p{margin:8px 0 0;max-width:56ch;opacity:.9}
+.band .btn{border-color:var(--accent-ink);color:var(--accent-ink)}
+footer{padding-block:28px 40px;color:var(--muted);font-size:14px;display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.empty{color:var(--muted);padding:20px 0}
+
+@media (max-width:820px){
+  .hero{grid-template-columns:1fr;gap:28px;padding-block:20px 40px}
+  .card.feature{grid-template-columns:1fr}
+  .search{margin-left:0;flex:1 1 100%}
+}
+</style>
+</head>
+<body>
+
+<header class="wrap top">
+  <a class="brand" href="#top" aria-label="VecBandz home"><span class="mono-mark">VB</span><b>VecBandz</b></a>
+  <nav aria-label="Sections">
+    <a href="#tools">Tools</a><a href="#learn">Learn</a><a href="#ai">AI planning</a>
+    <a href="https://vecbandz.gumroad.com/">Gumroad</a>
+  </nav>
+</header>
+
+<main id="top">
+  <section class="wrap hero">
+    <div>
+      <p class="eyebrow">AI Consultant · Software / Apps / Automation</p>
+      <h1>Software that runs on your machine. <span>Built by VecBandz.</span></h1>
+      <p class="lede">Free work tools, offline coding courses and AI planning apps. Most are pay what you want, and $0 is fine.</p>
+      <div class="cta-row">
+        <a class="btn primary" href="#tools">Browse free tools</a>
+        <a class="btn" href="#ai">See the AI planner</a>
+      </div>
+    </div>
+    <div class="term" role="navigation" aria-label="Store index">
+      <div class="bar" aria-hidden="true"><i></i><i></i><i></i></div>
+      <div><span class="p">vec@bandz:~$</span> ls store/</div>
+      <a href="#tools"><span>tools/</span><span class="d" id="n-tools">4 apps</span><span>free</span></a>
+      <a href="#learn"><span>learn/</span><span class="d" id="n-learn">17 items</span><span>free</span></a>
+      <a href="#ai"><span>ai/</span><span class="d" id="n-ai">1 app</span><span class="price">$299.99</span></a>
+      <div><span class="p">vec@bandz:~$</span> <span class="cursor" aria-hidden="true"></span></div>
+    </div>
+  </section>
+
+  <div class="wrap">
+    <div class="filters" role="group" aria-label="Filter products">
+      <span class="lbl">Show</span>
+      <button class="chip" id="f-all" data-f="all" aria-pressed="true">Everything</button>
+      <button class="chip" id="f-free" data-f="free" aria-pressed="false">Free only</button>
+      <button class="chip" id="f-tools" data-f="tools" aria-pressed="false">Tools</button>
+      <button class="chip" id="f-learn" data-f="learn" aria-pressed="false">Learn</button>
+      <button class="chip" id="f-ai" data-f="ai" aria-pressed="false">AI planning</button>
+      <label class="search"><span hidden>Search products</span><input id="q" type="search" placeholder="Search: python, pdf, audio…" aria-label="Search products"></label>
+    </div>
+  </div>
+
+  <section class="wrap shelf" id="tools" data-shelf="tools">
+    <div class="shelf-head"><div><h2>Tools for real work</h2><p>Small apps that keep your files on your own computer. No accounts, no uploads.</p></div><span class="count" data-count="tools"></span></div>
+    <div class="grid" data-grid="tools"></div>
+  </section>
+
+  <section class="wrap shelf" id="learn" data-shelf="learn">
+    <div class="shelf-head"><div><h2>Learn to code, offline</h2><p>Command line, Python and SQL trainers that run in your browser. Progress saves on your device.</p></div><span class="count" data-count="learn"></span></div>
+    <div class="grid" data-grid="learn"></div>
+    <div class="track" id="units" data-track>
+      <div class="track-head"><h3>Python Workbench, one unit at a time</h3><span class="count">Free · each unit is one offline file</span></div>
+      <div class="units" data-units></div>
+    </div>
+  </section>
+
+  <section class="wrap shelf" id="ai" data-shelf="ai">
+    <div class="shelf-head"><div><h2>AI planning</h2><p>Plan the AI agents that run your PC before you build them.</p></div><span class="count" data-count="ai"></span></div>
+    <div class="grid" data-grid="ai"></div>
+  </section>
+  <p class="wrap empty" id="empty" hidden>Nothing matches that search. Try another word or pick Everything.</p>
+
+  <section class="band">
+    <div class="wrap">
+      <div><h2>New tools land here first.</h2><p>Follow VecBandz on Gumroad to get an email when a new app, course unit or update ships.</p></div>
+      <a class="btn" href="https://vecbandz.gumroad.com/">Follow on Gumroad</a>
+    </div>
+  </section>
+</main>
+
+<footer class="wrap"><span>© VecBandz · Middletown, OH</span><span>Checkout and downloads by Gumroad</span></footer>
+
+<script>
+const G = "https://vecbandz.gumroad.com/l/";
+const SALES = "";
+// Edit this list to add, remove or reorder products. cat: tools | learn | ai
+const PRODUCTS = [
+  {cat:"tools", slug:"receiptpro", name:"Receipt Pro: Receipts to Excel", ext:".exe", price:"$0+",
+   blurb:"Turns receipt photos and PDFs into one Excel sheet, one row per receipt, with a running total.", meta:"Windows 64-bit · works offline", tags:"receipt excel invoice contractor"},
+  {cat:"tools", slug:"filltrak", name:"FillTrak", ext:".zip", price:"$0+",
+   blurb:"Fill, save and organize PDF forms on your own computer, with an optional AI autofill.", meta:"Windows · needs Python", tags:"pdf forms autofill"},
+  {cat:"tools", slug:"trackpull", name:"TrackPull", ext:".html", price:"$0+",
+   blurb:"Pull the audio out of MP4, MOV, WEBM, MKV or M4V files, trim it and export WAV, MP3, M4A or WebM.", meta:"Runs in your browser · no uploads", tags:"audio video mp3 wav extract"},
+  {cat:"tools", slug:"tmuxdash", name:"tmux Dash - 6 Terminal Dashboards for tmux", ext:".py", price:"$0+",
+   blurb:"Six Textual dashboards for tmux, from a live pane tree to saved runbooks. MIT licensed.", meta:"Python 3.10+ · Linux, macOS", tags:"tmux terminal linux python"},
+
+  {cat:"learn", slug:"codestarter", feature:true, name:"Code Starter Bundle", ext:"bundle", price:"$0+",
+   blurb:"Three trainers in one free download: the command line, Python and SQL. Everything runs offline with no account or installs.",
+   includes:[["CLI","Terminal SIM: Linux CLI"],["PY","Python Workbench"],["SQL","SQL Workbench"]], tags:"bundle python sql linux terminal beginner"},
+  {cat:"learn", slug:"termuxtrainer", name:"Terminal SIM: Linux CLI", ext:".html", price:"$0+",
+   blurb:"A safe Linux terminal simulator with 12 modules, 62 self-checking tasks and a 20-question quiz.", meta:"Browser or offline file · nothing runs on your device", tags:"linux terminal cli bash git ssh termux"},
+  {cat:"learn", slug:"pythonworkbench", name:"Python Workbench", ext:".html", price:"$0+",
+   blurb:"60 lessons in 11 units, a step-through code runner and a Debug Lab of 20 broken programs.", meta:"Single offline file · saves progress", tags:"python course beginner debug"},
+  {cat:"learn", slug:"sqlworkbench", name:"SQL Workbench", ext:".html", price:"$0+",
+   blurb:"59 lessons in 10 units against a built-in demo database, plus a Debug Lab of 15 broken queries.", meta:"Single offline file · no database server", tags:"sql database query course"},
+
+  {cat:"ai", slug:"pcagentplatform", name:"PC Agent Platform", ext:".html", price:"$299.99", paid:true, sales:"#pc-agent-platform",
+   blurb:"Map every AI agent that runs your PC on one blueprint. 18 starter agents to build from.", meta:"Single HTML file · saves on your device", tags:"ai agents pc planning diagram architecture"}
+];
+const UNITS = ["Foundations","Decisions & Loops","Collections","Functions","Real-World Python","Practical Python","Algorithm Lab","Mini Projects","Power Tools","Pro Habits","Safety Net"];
+
+const esc = s => s.replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+function card(p){
+  const pill = `<span class="price-pill${p.paid?"":" free"}">${esc(p.price)}</span>`;
+  const link = p.paid && SALES && SALES.indexOf("{{")===-1 ? `${SALES}${p.sales}` : G + p.slug;
+  const label = p.paid ? "See what's inside" : "Get it free";
+  if (p.feature) return `<article class="card feature" data-cat="${p.cat}" data-free="1" data-text="${esc((p.name+" "+p.tags).toLowerCase())}">
+    <div style="display:flex;flex-direction:column;gap:14px;min-width:0"><div class="ft"><span class="ext">${esc(p.ext)}</span>${pill}</div>
+    <h3>${esc(p.name)}</h3><p>${esc(p.blurb)}</p><a class="go" href="${G+p.slug}">Get the bundle →</a></div>
+    <ul class="inc">${p.includes.map(i=>`<li><b>${i[0]}</b><span>${esc(i[1])}</span></li>`).join("")}</ul></article>`;
+  return `<article class="card" data-cat="${p.cat}" data-free="${p.paid?0:1}" data-text="${esc((p.name+" "+p.tags+" "+p.blurb).toLowerCase())}">
+    <div class="ft"><span class="ext">${esc(p.ext)}</span>${pill}</div>
+    <h3>${esc(p.name)}</h3><p>${esc(p.blurb)}</p><div class="meta">${esc(p.meta)}</div>
+    <a class="go" href="${link}">${label} →</a></article>`;
+}
+for (const cat of ["tools","learn","ai"]) {
+  document.querySelector(`[data-grid="${cat}"]`).innerHTML = PRODUCTS.filter(p=>p.cat===cat).map(card).join("");
+}
+document.querySelector("[data-units]").innerHTML = UNITS.map((u,i)=>
+  `<a class="unit" href="${G}pwunit${i+1}" data-text="python unit ${esc(u.toLowerCase())}"><span>${String(i+1).padStart(2,"0")}</span>${esc(u)}</a>`).join("")
+  + `<a class="unit" href="${G}pwunits1-5" data-text="python bundle units 1-5"><span>01–05</span>Units 1–5 bundle</a>`
+  + `<a class="unit" href="${G}pwunits6-10" data-text="python bundle units 6-10"><span>06–10</span>Units 6–10 bundle</a>`;
+
+function counts(){
+  for (const cat of ["tools","learn","ai"]) {
+    const shelf = document.querySelector(`[data-shelf="${cat}"]`);
+    const n = shelf.querySelectorAll(".card:not([hidden]), .unit:not([hidden])").length;
+    shelf.querySelector(".count").textContent = n + (n===1?" item":" items");
+  }
+}
+let mode = "all";
+function apply(){
+  const q = document.getElementById("q").value.trim().toLowerCase();
+  let shown = 0;
+  document.querySelectorAll("[data-shelf]").forEach(shelf=>{
+    const cat = shelf.dataset.shelf;
+    let any = 0;
+    shelf.querySelectorAll(".card, .unit").forEach(el=>{
+      const c = el.dataset.cat || "learn";
+      const free = el.dataset.free !== "0";
+      const okMode = mode==="all" || (mode==="free" ? free : c===mode);
+      const okQ = !q || (el.dataset.text||"").includes(q);
+      el.hidden = !(okMode && okQ); if(!el.hidden) any++;
+    });
+    const track = shelf.querySelector("[data-track]");
+    if (track) track.hidden = !track.querySelector(".unit:not([hidden])");
+    shelf.hidden = !any; shown += any;
+  });
+  document.getElementById("empty").hidden = shown>0;
+  counts();
+}
+document.querySelectorAll(".chip").forEach(b=>b.addEventListener("click",()=>{
+  mode=b.dataset.f;
+  document.querySelectorAll(".chip").forEach(x=>x.setAttribute("aria-pressed", String(x===b)));
+  apply();
+}));
+document.getElementById("q").addEventListener("input",apply);
+apply();
+</script>
+<!-- Optional: Gumroad overlay checkout, so Buy links open checkout on this page -->
+<script src="https://gumroad.com/js/gumroad.js"></script>
+
+</body>
+</html>
