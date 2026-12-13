@@ -155,7 +155,7 @@ footer{padding-block:28px 40px;color:var(--muted);font-size:14px;display:flex;ju
     <div class="term" role="navigation" aria-label="Store index">
       <div class="bar" aria-hidden="true"><i></i><i></i><i></i></div>
       <div><span class="p">vec@bandz:~$</span> ls store/</div>
-      <a href="#tools"><span>tools/</span><span class="d" id="n-tools">4 apps</span><span>free</span></a>
+      <a href="#tools"><span>tools/</span><span class="d" id="n-tools">4 apps</span><span>3 free, 1 <span class="price">$14.99</span></span></a>
       <a href="#learn"><span>learn/</span><span class="d" id="n-learn">17 items</span><span>free</span></a>
       <a href="#ai"><span>ai/</span><span class="d" id="n-ai">1 app</span><span class="price">$299.99</span></a>
       <div><span class="p">vec@bandz:~$</span> <span class="cursor" aria-hidden="true"></span></div>
@@ -209,7 +209,7 @@ const G = "https://vecbandz.gumroad.com/l/";
 const SALES = "";
 // Edit this list to add, remove or reorder products. cat: tools | learn | ai
 const PRODUCTS = [
-  {cat:"tools", slug:"receiptpro", name:"Receipt Pro: Receipts to Excel", ext:".exe", price:"$0+",
+  {cat:"tools", slug:"receiptpro", name:"Receipt Pro: Receipts to Excel", ext:".exe", price:"$14.99", paid:true,
    blurb:"Turns receipt photos and PDFs into one Excel sheet, one row per receipt, with a running total.", meta:"Windows 64-bit · works offline", tags:"receipt excel invoice contractor"},
   {cat:"tools", slug:"filltrak", name:"FillTrak", ext:".zip", price:"$0+",
    blurb:"Fill, save and organize PDF forms on your own computer, with an optional AI autofill.", meta:"Windows · needs Python", tags:"pdf forms autofill"},
