@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-xXT9b9vwdRUxggHvr+4mpvwZML2zLnF24PQ/4HbuznM=' https://gumroad.com https://*.gumroad.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com https://*.gumroad.com; font-src https://fonts.gstatic.com https://*.gumroad.com; img-src 'self' data: https:; frame-src https://gumroad.com https://*.gumroad.com; connect-src 'self' https://gumroad.com https://*.gumroad.com; object-src 'none'; base-uri 'self'; form-action 'self' https://*.gumroad.com; upgrade-insecure-requests">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-roPupwWCKowt6uHNmwUV6iShdnrjgU3kgR+bPiHSgII=' https://gumroad.com https://*.gumroad.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com https://*.gumroad.com; font-src https://fonts.gstatic.com https://*.gumroad.com; img-src 'self' data: https:; frame-src https://gumroad.com https://*.gumroad.com; connect-src 'self' https://gumroad.com https://*.gumroad.com; object-src 'none'; base-uri 'self'; form-action 'self' https://*.gumroad.com; upgrade-insecure-requests">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <title>VecBandz Storefront</title>
 <meta name="description" content="Free tools, offline coding courses and AI planning apps from VecBandz.">
@@ -158,7 +158,7 @@ footer{padding-block:28px 40px;color:var(--muted);font-size:14px;display:flex;ju
       <div class="bar" aria-hidden="true"><i></i><i></i><i></i></div>
       <div><span class="p">vec@bandz:~$</span> ls store/</div>
       <a href="#tools"><span>tools/</span><span class="d" id="n-tools">6 apps</span><span>3 free, 3 paid</span></a>
-      <a href="#learn"><span>learn/</span><span class="d" id="n-learn">17 items</span><span>free</span></a>
+      <a href="#learn"><span>learn/</span><span class="d" id="n-learn">18 items</span><span>free</span></a>
       <a href="#ai"><span>ai/</span><span class="d" id="n-ai">1 app</span><span class="price">$299.99</span></a>
       <div><span class="p">vec@bandz:~$</span> <span class="cursor" aria-hidden="true"></span></div>
     </div>
@@ -233,6 +233,8 @@ const PRODUCTS = [
    blurb:"60 lessons in 11 units, a step-through code runner and a Debug Lab of 20 broken programs.", meta:"Single offline file · saves progress", tags:"python course beginner debug"},
   {cat:"learn", slug:"sqlworkbench", name:"SQL Workbench", ext:".html", price:"$0+",
    blurb:"59 lessons in 10 units against a built-in demo database, plus a Debug Lab of 15 broken queries.", meta:"Single offline file · no database server", tags:"sql database query course"},
+  {cat:"learn", slug:"sqliteworkbench", name:"SQLite Workbench", ext:".html", price:"$0+",
+   blurb:"44 lessons in 8 units with the real sqlite3 command line built in, plus 44 checked challenges.", meta:"Single offline file · opens real .db files", tags:"sqlite sql database command line course"},
 
   {cat:"ai", slug:"pcagentplatform", name:"PC Agent Platform", ext:".html", price:"$299.99", paid:true, sales:"#pc-agent-platform",
    blurb:"Map every AI agent that runs your PC on one blueprint. 18 starter agents to build from.", meta:"Single HTML file · saves on your device", tags:"ai agents pc planning diagram architecture"}
