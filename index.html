@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-2paB4pgrDJA4J//btspGheGGJkgUDZ1O8T+IBSEZVuE=' https://gumroad.com https://*.gumroad.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com https://*.gumroad.com; font-src https://fonts.gstatic.com https://*.gumroad.com; img-src 'self' data: https:; frame-src https://gumroad.com https://*.gumroad.com; connect-src 'self' https://gumroad.com https://*.gumroad.com; object-src 'none'; base-uri 'self'; form-action 'self' https://*.gumroad.com; upgrade-insecure-requests">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-3xU24ySVzB6kq8BAoD2vqXmnpgIOr35ar0HTmmHPk+c=' https://gumroad.com https://*.gumroad.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com https://*.gumroad.com; font-src https://fonts.gstatic.com https://*.gumroad.com; img-src 'self' data: https:; frame-src https://gumroad.com https://*.gumroad.com; connect-src 'self' https://gumroad.com https://*.gumroad.com; object-src 'none'; base-uri 'self'; form-action 'self' https://*.gumroad.com; upgrade-insecure-requests">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <title>VecBandz Storefront</title>
 <meta name="description" content="Free tools, offline coding courses and AI planning apps from VecBandz.">
@@ -92,6 +92,7 @@ h1,h2,h3{font-family:var(--f-display);text-wrap:balance;margin:0}
 .card .ft{display:flex;justify-content:space-between;align-items:center}
 .ext{font:600 12px/1 var(--f-mono);padding:6px 8px;border-radius:6px;background:var(--accent-soft);color:var(--accent)}
 .price-pill{font:600 13px/1 var(--f-mono);padding:6px 9px;border-radius:6px;background:var(--tag);color:var(--tag-ink);font-variant-numeric:tabular-nums}
+.price-pill s{font-weight:400;opacity:.75;margin-right:4px}
 .price-pill.free{background:transparent;color:var(--muted);border:1px solid var(--line)}
 .card h3{font-size:19px;font-weight:700;font-stretch:100%;line-height:1.2;letter-spacing:-.01em}
 .card p{margin:0;color:var(--muted);font-size:15px}
@@ -158,7 +159,7 @@ footer{padding-block:28px 40px;color:var(--muted);font-size:14px;display:flex;ju
     <div class="term" role="navigation" aria-label="Store index">
       <div class="bar" aria-hidden="true"><i></i><i></i><i></i></div>
       <div><span class="p">vec@bandz:~$</span> ls store/</div>
-      <a href="#tools"><span>tools/</span><span class="d" id="n-tools">7 items</span><span>3 free, 4 paid</span></a>
+      <a href="#tools"><span>tools/</span><span class="d" id="n-tools">8 items</span><span>3 free, 5 paid</span></a>
       <a href="#learn"><span>learn/</span><span class="d" id="n-learn">18 items</span><span>free</span></a>
       <a href="#ai"><span>ai/</span><span class="d" id="n-ai">1 app</span><span class="price">$299.99</span></a>
       <div><span class="p">vec@bandz:~$</span> <span class="cursor" aria-hidden="true"></span></div>
@@ -214,6 +215,8 @@ const SALES = "";
 const PRODUCTS = [
   {cat:"tools", slug:"receiptpro", name:"Receipt Pro: Receipts to Excel", ext:".exe", price:"$14.99", paid:true,
    blurb:"Turns receipt photos and PDFs into one Excel sheet, one row per receipt, with a running total.", meta:"Windows 64-bit · works offline", tags:"receipt excel invoice contractor"},
+  {cat:"tools", slug:"seoagent", name:"SEOAgent: SEO Dashboard", ext:".zip", price:"$279.99", was:"$399.99", paid:true,
+   blurb:"On sale at 30% off. Scores a web page, lists what to fix, counts its keywords and drafts titles, descriptions and social posts.", meta:"Windows, Mac, Linux · needs Python 3", tags:"seo audit website keywords meta description social posts marketing agent"},
   {cat:"tools", slug:"vault", name:"Vault: Offline Password Generator & Encrypted Vault", ext:".apk", price:"$9", paid:true,
    blurb:"Generate strong passwords and keep them in an encrypted vault on your phone. No account, no cloud, no internet permission.", meta:"Android 5.0+ · works offline", tags:"password generator vault encrypted android privacy apk"},
   {cat:"tools", slug:"healthtrak", name:"HealthTrak: Personal Health Dashboard for Android", ext:".apk", price:"$7", paid:true,
@@ -247,7 +250,7 @@ const UNITS = ["Foundations","Decisions & Loops","Collections","Functions","Real
 
 const esc = s => s.replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
 function card(p){
-  const pill = `<span class="price-pill${p.paid?"":" free"}">${esc(p.price)}</span>`;
+  const pill = `<span class="price-pill${p.paid?"":" free"}">${p.was?`<s aria-label="Regular price ${esc(p.was)}">${esc(p.was)}</s> `:""}${esc(p.price)}</span>`;
   const link = p.paid && SALES && SALES.indexOf("{{")===-1 ? `${SALES}${p.sales}` : G + p.slug;
   const label = p.paid ? "See what's inside" : "Get it free";
   if (p.feature) return `<article class="card feature" data-cat="${p.cat}" data-free="${p.paid?0:1}" data-text="${esc((p.name+" "+p.tags).toLowerCase())}">
