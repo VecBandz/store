@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-roPupwWCKowt6uHNmwUV6iShdnrjgU3kgR+bPiHSgII=' https://gumroad.com https://*.gumroad.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com https://*.gumroad.com; font-src https://fonts.gstatic.com https://*.gumroad.com; img-src 'self' data: https:; frame-src https://gumroad.com https://*.gumroad.com; connect-src 'self' https://gumroad.com https://*.gumroad.com; object-src 'none'; base-uri 'self'; form-action 'self' https://*.gumroad.com; upgrade-insecure-requests">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-2paB4pgrDJA4J//btspGheGGJkgUDZ1O8T+IBSEZVuE=' https://gumroad.com https://*.gumroad.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com https://*.gumroad.com; font-src https://fonts.gstatic.com https://*.gumroad.com; img-src 'self' data: https:; frame-src https://gumroad.com https://*.gumroad.com; connect-src 'self' https://gumroad.com https://*.gumroad.com; object-src 'none'; base-uri 'self'; form-action 'self' https://*.gumroad.com; upgrade-insecure-requests">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <title>VecBandz Storefront</title>
 <meta name="description" content="Free tools, offline coding courses and AI planning apps from VecBandz.">
@@ -105,6 +105,7 @@ h1,h2,h3{font-family:var(--f-display);text-wrap:balance;margin:0}
 .card.feature .ext{background:color-mix(in srgb,var(--bg) 14%,transparent);color:var(--bg)}
 .inc{list-style:none;margin:0;padding:0;display:grid;gap:10px}
 .inc li{display:grid;grid-template-columns:auto 1fr;gap:12px;align-items:baseline;padding:12px 14px;border-radius:8px;background:color-mix(in srgb,var(--bg) 10%,transparent);min-width:0}
+.inc.two{grid-template-columns:repeat(auto-fit,minmax(190px,1fr))}
 .inc b{font-family:var(--f-mono);font-size:13px;color:var(--feature-link)}
 
 /* unit track */
@@ -157,7 +158,7 @@ footer{padding-block:28px 40px;color:var(--muted);font-size:14px;display:flex;ju
     <div class="term" role="navigation" aria-label="Store index">
       <div class="bar" aria-hidden="true"><i></i><i></i><i></i></div>
       <div><span class="p">vec@bandz:~$</span> ls store/</div>
-      <a href="#tools"><span>tools/</span><span class="d" id="n-tools">6 apps</span><span>3 free, 3 paid</span></a>
+      <a href="#tools"><span>tools/</span><span class="d" id="n-tools">7 items</span><span>3 free, 4 paid</span></a>
       <a href="#learn"><span>learn/</span><span class="d" id="n-learn">18 items</span><span>free</span></a>
       <a href="#ai"><span>ai/</span><span class="d" id="n-ai">1 app</span><span class="price">$299.99</span></a>
       <div><span class="p">vec@bandz:~$</span> <span class="cursor" aria-hidden="true"></span></div>
@@ -223,6 +224,9 @@ const PRODUCTS = [
    blurb:"Pull the audio out of MP4, MOV, WEBM, MKV or M4V files, trim it and export WAV, MP3, M4A or WebM.", meta:"Runs in your browser · no uploads", tags:"audio video mp3 wav extract"},
   {cat:"tools", slug:"tmuxdash", name:"tmux Dash - 6 Terminal Dashboards for tmux", ext:".py", price:"$0+",
    blurb:"Six Textual dashboards for tmux, from a live pane tree to saved runbooks. MIT licensed.", meta:"Python 3.10+ · Linux, macOS", tags:"tmux terminal linux python"},
+  {cat:"tools", slug:"everything", feature:true, name:"Everything Bundle", ext:"bundle", price:"$49.99", paid:true,
+   blurb:"Three coding trainers and six tools in one download. Each product's own card shows what it runs on.",
+   includes:[["CLI","Terminal SIM"],["PY","Python Workbench"],["SQL","SQL Workbench"],["XLSX","Receipt Pro"],["PDF","FillTrak"],["MP3","TrackPull"],["TMUX","tmux Dash"],["KEY","Vault"],["LOG","HealthTrak"]], tags:"everything bundle receipt pdf audio tmux password health python sql linux terminal"},
 
   {cat:"learn", slug:"codestarter", feature:true, name:"Code Starter Bundle", ext:"bundle", price:"$0+",
    blurb:"Three trainers in one free download: the command line, Python and SQL. Everything runs offline with no account or installs.",
@@ -246,10 +250,10 @@ function card(p){
   const pill = `<span class="price-pill${p.paid?"":" free"}">${esc(p.price)}</span>`;
   const link = p.paid && SALES && SALES.indexOf("{{")===-1 ? `${SALES}${p.sales}` : G + p.slug;
   const label = p.paid ? "See what's inside" : "Get it free";
-  if (p.feature) return `<article class="card feature" data-cat="${p.cat}" data-free="1" data-text="${esc((p.name+" "+p.tags).toLowerCase())}">
+  if (p.feature) return `<article class="card feature" data-cat="${p.cat}" data-free="${p.paid?0:1}" data-text="${esc((p.name+" "+p.tags).toLowerCase())}">
     <div style="display:flex;flex-direction:column;gap:14px;min-width:0"><div class="ft"><span class="ext">${esc(p.ext)}</span>${pill}</div>
     <h3>${esc(p.name)}</h3><p>${esc(p.blurb)}</p><a class="go" href="${G+p.slug}">Get the bundle →</a></div>
-    <ul class="inc">${p.includes.map(i=>`<li><b>${i[0]}</b><span>${esc(i[1])}</span></li>`).join("")}</ul></article>`;
+    <ul class="inc${p.includes.length>5?" two":""}">${p.includes.map(i=>`<li><b>${i[0]}</b><span>${esc(i[1])}</span></li>`).join("")}</ul></article>`;
   return `<article class="card" data-cat="${p.cat}" data-free="${p.paid?0:1}" data-text="${esc((p.name+" "+p.tags+" "+p.blurb).toLowerCase())}">
     <div class="ft"><span class="ext">${esc(p.ext)}</span>${pill}</div>
     <h3>${esc(p.name)}</h3><p>${esc(p.blurb)}</p><div class="meta">${esc(p.meta)}</div>
